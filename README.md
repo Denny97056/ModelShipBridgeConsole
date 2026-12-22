@@ -1,74 +1,78 @@
 <img src="icon.png" width="96" align="right">
 
-# Model Ship Bridge Console（模型船ブリッジ操作盤 / 模型船船橋操控台）
+# Model Ship Bridge Console
 
-商船・艦艇のブリッジ風操作盤。従来の「Wi-Fi → SSH → sudo python3 … → 矢印キー」をボタン一つに置き換えます。
+**English** | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md)
 
-## ダウンロード / 下載
-**[Releases](../../releases/latest) から `ModelShipController.exe` をダウンロード**（Windows 10/11、インストール不要、Python 不要）。
+A control console for a Raspberry Pi 5 model ship, styled after the bridge of a merchant ship or warship.
+It replaces the old manual routine (join Wi-Fi → `ssh` → `sudo python3 …` → arrow keys) with a single button.
 
-> 初回のみ：［設定］で SSH パスワードと Wi-Fi パスワードを入力してください（操作方法の資料に記載。パスワードはこのリポジトリには含まれていません）。
-> 第一次使用：請在［設定］填入 SSH 密碼與 Wi-Fi 密碼（見操作說明書；本 repo 不含密碼）。
+## Download
+**Download `ModelShipController.exe` from [Releases](../../releases/latest).** It runs on Windows 10/11 and needs no installation and no Python.
+
+> **First run:** enter the SSH and Wi-Fi passwords once in **Settings**. You can find them in the operating instructions. This repository does not contain them.
+>
+> Windows SmartScreen may warn you because the exe is not signed. Click "More info" → "Run anyway".
 
 ![DUSK](docs/screenshot_dusk.png)
 
-| DAY | NIGHT（警報表示中） |
+| DAY | NIGHT (alarm active) |
 |---|---|
 | ![DAY](docs/screenshot_day.png) | ![NIGHT](docs/screenshot_night.png) |
 
-## 使い方（日本語）
-1. 結線・バッテリ固定（従来どおり）→ スイッチ「―」側で電源 ON。ラズパイ起動まで約 30 秒待つ。
-2. **ModelShipController.exe** をダブルクリック →［接続して起動］。Wi-Fi「mode-pi5」接続・SSH・船側プログラム起動まで自動。
-   上部の表示が緑「● 操船中」になれば操船可能。
-3. 画面構成
-   - **ENGINE ORDER TELEGRAPH（テレグラフ）**：STOP / FULL AHEAD（モーターは ON/OFF のみのため ASTERN は使用不可）。
-     青いレバー＝指令、外周の三角＝船からの応答。不一致なら赤点滅＋警報。
-   - **RUDDER ANGLE INDICATOR（舵角指示器）**：PORT 赤 / STBD 緑。青い三角＝指令舵角、針＝船から報告された実舵角。
-     文字盤をクリック／ドラッグ、または P35…MID…S35 ボタンで操舵。
-   - **SYSTEM STATUS**：通信・船側プログラム・エンジン・ウォッチドッグ・CPU 温度。
-   - **ALARMS**：未確認の警報は赤点滅＋警報音、［ACK］または A キーで確認。
-   - **DAY / DUSK / NIGHT**：配色切替（夜間は暗い琥珀色で目に優しい）。
-4. キーボード
+## Quick start
+1. Connect the cables and secure the battery as usual. Press the "―" side of the power switch, then wait about 30 s for the Pi to boot.
+2. Open **ModelShipController.exe** and press **Connect & start**. The console then joins the Wi-Fi, connects over SSH and starts the boat program by itself.
+3. When the status at the top turns green ("IN CONTROL"), you can drive the boat.
+4. When you are done, press **Shut down Pi**. Wait until the 60 s countdown says it is safe, then switch the power off.
 
-   | キー | 動作 |
-   |---|---|
-   | ↑ / ↓ | AHEAD / STOP |
-   | ← / → | 転舵 5°（設定で変更可） |
-   | M | 舵中央（MIDSHIPS） |
-   | Space / 0 / Esc | **緊急停止**（STOP＋MIDSHIPS） |
-   | A | 警報確認 |
+Tick **Simulation** to practise or give a demo without the boat.
 
-5. 終了：［ラズパイ終了］→ 60 秒のカウントダウンが「電源スイッチを切って大丈夫です」になってからスイッチ OFF。
+## Screen layout
+- **Engine order telegraph** offers STOP and FULL AHEAD. The motor can only be switched on or off, so ASTERN is greyed out.
+  The blue lever shows your order and the triangle on the rim shows what the boat reports. If they disagree, the triangle flashes red and an alarm sounds.
+- **Rudder angle indicator** shows PORT in red and STBD in green. The blue triangle is the ordered angle and the needle is the actual angle reported by the boat.
+  To give a helm order, click or drag on the dial, or use the P35 … MID … S35 buttons.
+- **System status** shows the link, the boat program, the engine, the watchdog and the Pi CPU temperature.
+- **Alarms** flash red and sound until you acknowledge them with **ACK** or the A key.
+- **DAY / DUSK / NIGHT** switch the colour palette. NIGHT uses dim amber that is easy on the eyes after dark.
+- The interface language can be switched between 中文, 日本語 and English.
 
-**安全機能**：PC からの信号が 1 秒途切れると（Wi-Fi 圏外・PC スリープ・アプリ落ち）船側でプロペラを自動停止し、テレグラフも STOP に戻ります。自動では再始動しません。
+## Keyboard
+| Key | Action |
+|---|---|
+| ↑ / ↓ | AHEAD / STOP |
+| ← / → | Helm 5° port / starboard (the step can be changed in Settings) |
+| M | Midships |
+| Space / 0 / Esc | **Emergency stop** (STOP + MIDSHIPS) |
+| A | Acknowledge alarms |
 
-## 使用方法（中文）
-1. 接線、開電源，等 Pi 開機約 30 秒 → 雙擊 exe → 按［連線並啟動］。
-2. 左：車鐘（STOP / FULL AHEAD）；中：舵角指示器（點或拖曳刻度盤、或按 P35…S35）；右：系統狀態、警報、緊急停止。
-3. 上方可切換 DAY / DUSK / NIGHT 配色；勾「模擬模式」可在沒有船時練習。
-4. 收工按［關閉 Pi 電源］，等 60 秒倒數結束再切開關。
+## Safety
+If the boat hears nothing from the laptop for 1 s, it stops the propeller by itself. This covers Wi-Fi dropping out, the laptop going to sleep or the app crashing. The telegraph returns to STOP, and the propeller does **not** restart on its own.
 
-## 初回の確認事項
-- 船を架台に載せる（またはプロペラを外す）状態で、まず動作確認すること。
-- 舵の PORT/STBD 方向が実機と逆なら［設定］→「Reverse rudder direction」にチェック。
-- 「Rudder at limit [deg]」= サーボ上限（servo limit 0.5）での実舵角。実測して合わせると指示器の度数が正しくなります。
+## Before the first run on the water
+- Test with the boat on a stand or with the propeller removed.
+- If PORT and STBD are swapped compared with the real rudder, tick **Settings → Reverse rudder direction**.
+- Set **Rudder at limit [deg]** to the measured rudder angle at the servo limit (0.5). The degrees on the indicator are only correct once this is set.
 
-## 設定
-［設定］で IP・ユーザ名・パスワード・SSID・PWM chip・モーター GPIO・舵角換算・トリム・ウォッチドッグを変更可能。
-`config.json`（exe と同じフォルダ）に保存。パスワードは平文なので、このフォルダを外部に配布しないこと。
+## Settings
+In **Settings** you can change the Pi IP, user, passwords, Wi-Fi SSID, PWM chip and channel, motor GPIO, rudder scaling, trim and watchdog time.
+They are saved in `config.json` next to the exe. Passwords are stored as plain text there, so do not share that file.
 
-## ファイル構成
-- `boat_gui.py` — 操作盤 GUI（PC 側）
-- `boat_link.py` — 設定・Wi-Fi 接続・SSH / シミュレーション通信
-- `make_icon.py` — アイコン（icon.ico / icon.png）生成
-- `boat_agent.py` — 船側プログラム（接続時に `~/boat_gui/` へ自動アップロードし sudo で起動）。
-  ハードウェア制御は元の `motor_servo_demo_hw.py` と同じ（GPIO17 モーター、pwmchip0/pwm0 50 Hz サーボ）。
+## Files
+| File | Purpose |
+|---|---|
+| `boat_gui.py` | Console GUI (laptop side) |
+| `boat_link.py` | Settings, Wi-Fi join, SSH and simulation links |
+| `boat_agent.py` | Boat-side program. On each connect it is uploaded to `~/boat_gui/` on the Pi and started with sudo. It drives the hardware the same way as the original demo: motor on GPIO 17, rudder servo on `pwmchip0/pwm0` at 50 Hz |
+| `make_icon.py` | Draws `icon.ico` / `icon.png` |
 
-## ビルド
+## Build
 ```
 pip install paramiko pyinstaller pillow
 build_exe.bat
 ```
+To run from source: `python boat_gui.py` (needs paramiko).
 
 ## License
-[MIT](LICENSE)
+[MIT](LICENSE) © 2026 Denny Hsu
