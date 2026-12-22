@@ -69,3 +69,6 @@
 pip install paramiko pyinstaller pillow
 build_exe.bat
 ```
+
+## License
+[MIT](LICENSE)
